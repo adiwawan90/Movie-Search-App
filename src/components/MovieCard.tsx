@@ -1,14 +1,14 @@
 import React from 'react';
-import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import theme from '../theme';
-import type {Movie} from '../types/movie';
+import type { Movie } from '../types/movie';
 
 interface MovieCardProps {
   movie: Movie;
   onPress: (movie: Movie) => void;
 }
 
-const MovieCard: React.FC<MovieCardProps> = ({movie, onPress}) => {
+const MovieCard: React.FC<MovieCardProps> = ({ movie, onPress }) => {
   const posterUrl = movie.poster_path
     ? `https://image.tmdb.org/t/p/w342${movie.poster_path}`
     : null;
@@ -19,7 +19,7 @@ const MovieCard: React.FC<MovieCardProps> = ({movie, onPress}) => {
       onPress={() => onPress(movie)}
       activeOpacity={0.7}>
       <Image
-        source={posterUrl ? {uri: posterUrl} : undefined}
+        source={posterUrl ? { uri: posterUrl } : undefined}
         style={styles.poster}
         resizeMode="cover"
       />
