@@ -11,6 +11,7 @@ export interface Movie {
   popularity: number;
   original_language: string;
   adult: boolean;
+  origin_country: string[];
 }
 
 export interface Genre {
