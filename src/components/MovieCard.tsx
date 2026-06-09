@@ -2,6 +2,8 @@ import React from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import theme from '../theme';
 import type { Movie } from '../types/movie';
+import useFavoriteStore from '../hooks/useFavoriteStore';
+import { Ionicons } from '@react-native-vector-icons/ionicons';
 
 interface MovieCardProps {
   movie: Movie;
@@ -9,9 +11,19 @@ interface MovieCardProps {
 }
 
 const MovieCard: React.FC<MovieCardProps> = ({ movie, onPress }) => {
+  const { addFavorite, removeFavorite, isFavorite } = useFavoriteStore();
+
   const posterUrl = movie.poster_path
     ? `https://image.tmdb.org/t/p/w342${movie.poster_path}`
     : null;
+
+  const handleFavoritePress = () => {
+    if (isFavorite(movie.id)) {
+      removeFavorite(movie.id);
+    } else {
+      addFavorite(movie.id);
+    }
+  };
 
   return (
     <TouchableOpacity
@@ -28,9 +40,18 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie, onPress }) => {
           {movie.title}
         </Text>
         <Text style={styles.rating}>
-          ⭐ {movie.vote_average.toFixed(1)}
+          ⭐ {movie.vote_average.toFixed(1)} / 10
         </Text>
         <Text style={styles.releaseDate}>{movie.release_date}</Text>
+      </View>
+      <View style={{ justifyContent: 'flex-start' }}>
+        <TouchableOpacity onPress={handleFavoritePress} style={{ padding: theme.spacing.sm }}>
+          <Ionicons
+            name={'heart'}
+            size={24}
+            color={isFavorite(movie.id) ? 'red' : 'gray'}
+          />
+        </TouchableOpacity>
       </View>
     </TouchableOpacity>
   );
