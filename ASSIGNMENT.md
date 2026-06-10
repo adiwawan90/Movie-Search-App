@@ -29,10 +29,10 @@ to harden, not preserve.** Treat these as explicit improvement targets:
 **Use git as you work.** The starter is already a git repository — commit as you build each feature, not one big commit at the end. Keep the `.git` folder in your submission.
 
 ### 1. Popular Movies (Home) — Enhance Existing Screen
-- Implement infinite scroll pagination — load the next page of results as the user scrolls to the end of the list
-- Pull-to-refresh
-- Rating visualization (stars or badge)
-- Reflect each movie's favorite status on its card
+- Implement infinite scroll pagination — load the next page of results as the user scrolls to the end of the list ✅
+- Pull-to-refresh ✅
+- Rating visualization (stars or badge) ✅
+- Reflect each movie's favorite status on its card ✅
 
 ### 2. Search — New Screen
 - Search bar with results using the existing `MovieCard` component
@@ -48,10 +48,10 @@ Navigate by tapping a movie card:
 - Favorite toggle
 
 ### 4. Favorites — New Screen
-- Favorited movies list (reuse `MovieCard`)
-- Persisted across restarts
-- Remove from favorites
-- Empty state
+- Favorited movies list (reuse `MovieCard`) ✅
+- Persisted across restarts ✅
+- Remove from favorites ✅
+- Empty state ✅
 
 ## Optional
 
