@@ -30,3 +30,36 @@ export interface MovieDatails extends Movie {
   genres: Genre[];
   runtime: number;
 }
+
+export interface Cast {
+  id: number;
+  name: string;
+  character: string;
+  profile_path: string | null;
+}
+
+export interface TMDBReview {
+  id: string;
+  author: string;
+  content: string;
+  created_at: string;
+  author_details: {
+    name: string;
+    username: string;
+    avatar_path: string | null;
+    rating: number | null;
+  };
+}
+
+export interface CreditsResponse {
+  id: number;
+  cast: Cast[];
+}
+
+export interface ReviewsResponse {
+  id: number;
+  page: number;
+  results: TMDBReview[];
+  total_pages: number;
+  total_results: number;
+}

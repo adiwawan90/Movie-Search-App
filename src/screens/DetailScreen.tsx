@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, View, Dimensions, TouchableOpacity } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import theme, { colors } from '../theme';
@@ -7,6 +7,8 @@ import useMovieDetails from '../hooks/useMovieDetails';
 import useFavoriteStore from '../hooks/useFavoriteStore';
 import Ionicons from '@react-native-vector-icons/ionicons/static';
 import FallbackIcon from '../components/FallbackIcon';
+import { useMovieCredits, useMovieReviews } from '../hooks/useCreditAndReviews';
+import { Ionicons as Icon } from '@react-native-vector-icons/ionicons';
 const { width, height } = Dimensions.get('window');
 
 type DetailScreenProps = NativeStackScreenProps<RootStackParamList, 'Detail'>;
@@ -15,6 +17,10 @@ const DetailScreen: React.FC<DetailScreenProps> = ({ route }) => {
   const { movieId } = route.params;
   const { data, isLoading, isError } = useMovieDetails(movieId);
   const { isFavorite, addFavorite, removeFavorite } = useFavoriteStore();
+  const { data: credits } = useMovieCredits(movieId);
+  const { data: reviewsData } = useMovieReviews(movieId);
+
+  const [showReviews, setShowReviews] = useState<boolean>(false);
 
   const formatRuntime = (minutes?: number) => {
     if (!minutes) return 'N/A';
@@ -45,6 +51,10 @@ const DetailScreen: React.FC<DetailScreenProps> = ({ route }) => {
     }
     return null;
   }
+
+  const cast = credits?.cast.slice(0, 10) || [];
+  const reviews = reviewsData?.results || [];
+  const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w500';
 
   if (isLoading) {
     return (
@@ -143,11 +153,70 @@ const DetailScreen: React.FC<DetailScreenProps> = ({ route }) => {
           </View>
         </View>
         <View style={styles.divider} />
-
         <View style={{ paddingVertical: theme.spacing.md, gap: theme.spacing.md }}>
           <Text style={styles.subheaderText}>Synopsis</Text>
           <Text style={styles.label}>{data.overview}</Text>
         </View>
+        <View style={styles.divider} />
+        <View style={[styles.titleContainer, { paddingVertical: theme.spacing.md }]}>
+          <Text style={styles.subheaderText}>Cast</Text>
+          <TouchableOpacity onPress={() => { }}>
+            <Text style={styles.subheaderText}>See all</Text>
+          </TouchableOpacity>
+        </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.castContainer}>
+          {cast.map((actor) => (
+            <View key={actor.id} style={styles.castItemContainer}>
+              {actor.profile_path ? (
+                <Image
+                  source={{ uri: `${IMAGE_BASE_URL}${actor.profile_path}` }}
+                  style={styles.castImage}
+                />
+              ) : (
+                <View style={[styles.castImage, styles.castImageFallback]}>
+                  <Icon name="person" size={32} color={theme.colors.secondary} />
+                </View>
+              )}
+              <Text style={styles.castName} numberOfLines={2}>{actor.name}</Text>
+            </View>
+          ))}
+        </ScrollView>
+
+        {/* Reviews */}
+        <View style={[styles.titleContainer, { paddingVertical: theme.spacing.md }]}>
+          <Text style={styles.subheaderText}>Reviews</Text>
+          <TouchableOpacity onPress={() => setShowReviews(!showReviews)} style={styles.seeAllReview}>
+            <Text style={styles.subheaderText}>See Review</Text>
+            {showReviews && <Icon name="chevron-down" size={20} color={colors.text.inverse} />}
+            {!showReviews && <Icon name="chevron-forward" size={20} color={colors.text.inverse} />}
+          </TouchableOpacity>
+        </View>
+        {
+          reviews.length > 0 && showReviews && (
+            reviews.map((review) => (
+              <View key={review.id} style={styles.reviewCard}>
+                <View style={styles.reviewHeader}>
+                  <View style={styles.reviewAuthorInfo}>
+                    <Icon name="person-circle-outline" size={24} color={theme.colors.primary} />
+                    <Text style={styles.reviewAuthor}>{review.author}</Text>
+                  </View>
+                  {review.author_details?.rating && (
+                    <View style={styles.rating}>
+                      <Icon name="star" size={12} color={colors.rating} />
+                      <Text style={styles.ratingTextBadge}>{review.author_details.rating}</Text>
+                    </View>
+                  )}
+                </View>
+                <Text style={styles.reviewContent} numberOfLines={5}>
+                  {review.content}
+                </Text>
+                <Text style={styles.reviewDate}>
+                  {new Date(review.created_at).toLocaleDateString()}
+                </Text>
+              </View>
+            ))
+          )
+        }
       </View>
     </ScrollView>
   );
@@ -255,7 +324,90 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     height: height * 0.5,
-    // backgroundColor: theme.colors.skeleton,
+  },
+  // cast
+  castContainer: {
+    flexDirection: 'row',
+    marginTop: theme.spacing.sm,
+    marginBottom: theme.spacing.md,
+    maxHeight: 120,
+  },
+  castItemContainer: {
+    width: 100,
+    marginRight: theme.spacing.md,
+    alignItems: 'center',
+    height: 'auto',
+  },
+  castImage: {
+    width: 80,
+    height: 80,
+    borderRadius: 8,
+    marginBottom: theme.spacing.xs,
+    backgroundColor: theme.colors.border,
+  },
+  castImageFallback: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#E0E0E0',
+  },
+  castName: {
+    ...theme.typography.body,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    color: theme.colors.text.secondary,
+  },
+  emptyText: {
+    ...theme.typography.body,
+    color: theme.colors.secondary,
+    fontStyle: 'italic',
+    marginTop: theme.spacing.xs,
+  },
+  // reviews
+  reviewCard: {
+    backgroundColor: theme.colors.surface,
+    padding: theme.spacing.md,
+    borderRadius: 12,
+    marginBottom: theme.spacing.md,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+  },
+  reviewHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: theme.spacing.sm,
+  },
+  reviewAuthorInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  reviewAuthor: {
+    ...theme.typography.body,
+    marginLeft: 8,
+  },
+  ratingTextBadge: {
+    color: theme.colors.text.primary,
+    fontSize: 12,
+    fontWeight: 'bold',
+    marginLeft: 4,
+  },
+  reviewContent: {
+    ...theme.typography.body,
+    color: theme.colors.secondary,
+    lineHeight: 20,
+    marginBottom: theme.spacing.sm,
+  },
+  reviewDate: {
+    ...theme.typography.body,
+    fontSize: 12,
+    color: theme.colors.secondary,
+    textAlign: 'right',
+  },
+  seeAllReview: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4
   }
 });
 

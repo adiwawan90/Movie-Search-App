@@ -62,12 +62,12 @@ The Required items are the baseline. If you have time and interest, pick any of 
 - Multiple reviews per movie — stored locally; review list with delete
 
 ### 6. Movie Detail — Cast & Reviews
-- Cast list and TMDB reviews on the Detail screen
+- Cast list and TMDB reviews on the Detail screen ✅
 
 ### 7. Settings — Theme & Extras
 - Dark mode toggle that switches the **entire app theme**, persisted across restarts
 - Language switch (English / Indonesian via TMDB `language`)
-- Clear all favorites (with confirmation), app version display
+- Clear all favorites (with confirmation), app version display ✅
 
 ### 8. Favorites — Tab Badge
 - Count badge on the Favorites tab icon ✅
