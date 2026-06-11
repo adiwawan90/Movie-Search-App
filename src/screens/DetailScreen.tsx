@@ -6,6 +6,7 @@ import type { RootStackParamList } from '../navigation/RootNavigator';
 import useMovieDetails from '../hooks/useMovieDetails';
 import useFavoriteStore from '../hooks/useFavoriteStore';
 import Ionicons from '@react-native-vector-icons/ionicons/static';
+import FallbackIcon from '../components/FallbackIcon';
 const { width, height } = Dimensions.get('window');
 
 type DetailScreenProps = NativeStackScreenProps<RootStackParamList, 'Detail'>;
@@ -35,9 +36,16 @@ const DetailScreen: React.FC<DetailScreenProps> = ({ route }) => {
     ? 'Unknown'
     : parsedDate.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
 
-  const backdropUrl = data?.backdrop_path
-    ? `https://image.tmdb.org/t/p/w1280${data.backdrop_path}`
-    : null;
+  const backdropImage = () => {
+    if (data?.backdrop_path) {
+      return `https://image.tmdb.org/t/p/w1280${data.backdrop_path}`;
+    }
+    if (data?.poster_path) {
+      return `https://image.tmdb.org/t/p/w1280${data.poster_path}`;
+    }
+    return null;
+  }
+
 
   if (isLoading) {
     return (
@@ -71,11 +79,21 @@ const DetailScreen: React.FC<DetailScreenProps> = ({ route }) => {
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.imageContainer}>
-        <Image
-          source={{ uri: backdropUrl || undefined }}
-          style={styles.backdrop}
-          resizeMode="cover"
-        />
+        {
+          backdropImage() ? (
+            <Image
+              source={{ uri: backdropImage() || undefined }}
+              style={styles.backdrop}
+              resizeMode="cover"
+            />
+          ) : (
+            <View style={styles.fallbackContainer}>
+              <FallbackIcon width={width / 2} height={width / 2} color={theme.colors.secondary} />
+              <Text style={styles.caption}>No image available</Text>
+            </View>
+          )
+        }
+
       </View>
       <View style={styles.detailsContainer}>
         <View style={styles.titleContainer}>
@@ -235,6 +253,13 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 8
   },
+  fallbackContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
+    height: height * 0.5,
+    // backgroundColor: theme.colors.skeleton,
+  }
 });
 
 export default DetailScreen;

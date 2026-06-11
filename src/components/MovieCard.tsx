@@ -4,6 +4,7 @@ import theme, { colors } from '../theme';
 import type { Movie } from '../types/movie';
 import useFavoriteStore from '../hooks/useFavoriteStore';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
+import FallbackIcon from './FallbackIcon';
 
 interface MovieCardProps {
   movie: Movie;
@@ -13,7 +14,9 @@ interface MovieCardProps {
 const MovieCard: React.FC<MovieCardProps> = ({ movie, onPress }) => {
   const { addFavorite, removeFavorite, isFavorite } = useFavoriteStore();
 
-  const posterUrl = movie.poster_path
+  const hasPoster = Boolean(movie.poster_path);
+
+  const posterUrl = hasPoster
     ? `https://image.tmdb.org/t/p/w342${movie.poster_path}`
     : null;
 
@@ -34,12 +37,22 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie, onPress }) => {
     <TouchableOpacity
       style={styles.container}
       onPress={() => onPress(movie)}
-      activeOpacity={0.7}>
-      <Image
-        source={posterUrl ? { uri: posterUrl } : undefined}
-        style={styles.poster}
-        resizeMode="cover"
-      />
+      activeOpacity={0.7}
+    >
+      {
+        hasPoster ? (
+          <Image
+            source={{ uri: posterUrl! }}
+            style={styles.poster}
+            resizeMode="cover"
+          />
+        ) : (
+          <View style={[styles.poster, styles.fallbackContainer]}>
+            <FallbackIcon width={40} height={40} color={theme.colors.secondary} />
+          </View>
+        )
+
+      }
       <View style={styles.info}>
         <Text style={styles.title} numberOfLines={2}>
           {movie.title}
@@ -127,6 +140,11 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing.xs,
     borderBottomLeftRadius: theme.borderRadius.md,
     borderBottomRightRadius: theme.borderRadius.md,
+  },
+  fallbackContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: theme.colors.skeleton,
   }
 });
 

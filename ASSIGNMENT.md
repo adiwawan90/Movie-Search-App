@@ -43,9 +43,9 @@ to harden, not preserve.** Treat these as explicit improvement targets:
 
 ### 3. Movie Detail — New Screen
 Navigate by tapping a movie card:
-- Movie backdrop, title, rating, genres, release date, runtime
-- Overview text
-- Favorite toggle
+- Movie backdrop, title, rating, genres, release date, runtime ✅
+- Overview text ✅
+- Favorite toggle ✅
 
 ### 4. Favorites — New Screen
 - Favorited movies list (reuse `MovieCard`) ✅
