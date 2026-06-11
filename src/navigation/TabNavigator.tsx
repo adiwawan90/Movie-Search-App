@@ -5,7 +5,7 @@ import SearchScreen from '../screens/SearchScreen';
 import FavoritesScreen from '../screens/FavoritesScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import theme from '../theme';
-import useFavoriteStore from '../hooks/useFavoriteStore';
+import useFavoriteStore from '../store/useFavoriteStore';
 
 export type TabParamList = {
   Home: undefined;

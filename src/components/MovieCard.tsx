@@ -2,7 +2,7 @@ import React from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import theme, { colors } from '../theme';
 import type { Movie } from '../types/movie';
-import useFavoriteStore from '../hooks/useFavoriteStore';
+import useFavoriteStore from '../store/useFavoriteStore';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import FallbackIcon from './FallbackIcon';
 

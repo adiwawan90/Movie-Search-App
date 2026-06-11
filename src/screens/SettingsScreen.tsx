@@ -1,7 +1,7 @@
 import React from 'react';
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import theme from '../theme';
-import useFavoriteStore from '../hooks/useFavoriteStore';
+import useFavoriteStore from '../store/useFavoriteStore';
 import { Ionicons as Icon } from '@react-native-vector-icons/ionicons';
 import DeviceInfo from 'react-native-device-info';
 

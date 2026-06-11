@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import useFavoriteStore from "./useFavoriteStore";
+import useFavoriteStore from "../store/useFavoriteStore";
 import { getMoviesByIds } from "../api/movies";
 
 const useGetFavoriteMovies = () => {

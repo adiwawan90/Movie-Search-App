@@ -4,7 +4,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import theme, { colors } from '../theme';
 import type { RootStackParamList } from '../navigation/RootNavigator';
 import useMovieDetails from '../hooks/useMovieDetails';
-import useFavoriteStore from '../hooks/useFavoriteStore';
+import useFavoriteStore from '../store/useFavoriteStore';
 import Ionicons from '@react-native-vector-icons/ionicons/static';
 import FallbackIcon from '../components/FallbackIcon';
 import { useMovieCredits, useMovieReviews } from '../hooks/useCreditAndReviews';

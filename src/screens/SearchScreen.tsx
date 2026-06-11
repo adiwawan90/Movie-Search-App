@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, Keyboard, StyleSheet, Text, TextInput, Tou
 import theme from '../theme';
 import { Ionicons as Icon } from '@react-native-vector-icons/ionicons';
 import MovieCard from '../components/MovieCard';
-import useRecentSearchesStore from '../hooks/useRecentSearchesStore';
+import useRecentSearchesStore from '../store/useRecentSearchesStore';
 import useSearchMovies from '../hooks/useSearchMovies';
 import { Movie } from '../types/movie';
 import { RootStackParamList } from '../navigation/RootNavigator';
