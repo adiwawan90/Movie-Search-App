@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, View, RefreshControl } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View, RefreshControl, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import MovieCard from '../components/MovieCard';
@@ -7,6 +7,7 @@ import useMovies from '../hooks/useMovies';
 import theme from '../theme';
 import type { Movie } from '../types/movie';
 import type { RootStackParamList } from '../navigation/RootNavigator';
+import LoadingCard from '../components/LoadingCard';
 
 type HomeScreenNavigationProp = NativeStackNavigationProp<
   RootStackParamList,
@@ -53,9 +54,15 @@ const HomeScreen: React.FC = () => {
   };
 
   if (isLoading) {
+    const skeletonData = Array.from({ length: 4 }, (_, i) => i);
+
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={theme.colors.secondary} />
+      <View style={styles.container}>
+        {skeletonData.map((skeleton) => {
+          return (
+            <LoadingCard key={skeleton.toString()} />
+          );
+        })}
       </View>
     );
   }
@@ -63,7 +70,14 @@ const HomeScreen: React.FC = () => {
   if (isError) {
     return (
       <View style={styles.center}>
-        <Text style={styles.errorText}>Something went wrong.</Text>
+        <Text style={styles.errorText}>Failed to load movies.</Text>
+        <TouchableOpacity
+          style={styles.retryButton}
+          onPress={() => refetch()}
+          activeOpacity={0.8}
+        >
+          <Text style={styles.retryButtonText}>Retry</Text>
+        </TouchableOpacity>
       </View>
     );
   }
@@ -113,6 +127,19 @@ const styles = StyleSheet.create({
   errorText: {
     ...theme.typography.body,
     color: theme.colors.error,
+  },
+  retryButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: theme.colors.primary,
+    paddingHorizontal: theme.spacing.lg,
+    paddingVertical: theme.spacing.sm,
+    borderRadius: 8,
+  },
+  retryButtonText: {
+    ...theme.typography.body,
+    color: theme.colors.text.inverse,
+    fontWeight: 'bold',
   },
 });
 
