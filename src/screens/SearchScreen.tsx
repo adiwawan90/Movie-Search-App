@@ -38,7 +38,6 @@ const SearchScreen: React.FC = () => {
     inputRef.current?.focus();
   };
 
-
   const handleSearchSubmit = (query: string) => {
     const trimmedQuery = query.trim();
     if (!trimmedQuery) return;

@@ -6,6 +6,7 @@ interface FavoriteStore {
   favoriteIds: number[];
   addFavorite: (movieId: number) => void;
   removeFavorite: (movieId: number) => void;
+  clearFavorites: () => void;
   isFavorite: (movieId: number) => boolean;
 }
 
@@ -21,6 +22,7 @@ const useFavoriteStore = create<FavoriteStore>()(
         set((state) => ({
           favoriteIds: state.favoriteIds.filter((id) => id !== movieId),
         })),
+      clearFavorites: () => set({ favoriteIds: [] }),
       isFavorite: (movieId) => get().favoriteIds.includes(movieId),
     }),
     {
