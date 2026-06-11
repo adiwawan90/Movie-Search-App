@@ -1,10 +1,11 @@
 import React from 'react';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeScreen from '../screens/HomeScreen';
 import SearchScreen from '../screens/SearchScreen';
 import FavoritesScreen from '../screens/FavoritesScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import theme from '../theme';
+import useFavoriteStore from '../hooks/useFavoriteStore';
 
 export type TabParamList = {
   Home: undefined;
@@ -16,6 +17,8 @@ export type TabParamList = {
 const Tab = createBottomTabNavigator<TabParamList>();
 
 const TabNavigator: React.FC = () => {
+  const favoriteCount = useFavoriteStore((state) => state.favoriteIds.length);
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -53,6 +56,7 @@ const TabNavigator: React.FC = () => {
         component={FavoritesScreen}
         options={{
           title: 'Favorites',
+          tabBarBadge: favoriteCount > 0 ? favoriteCount : undefined,
         }}
       />
       <Tab.Screen

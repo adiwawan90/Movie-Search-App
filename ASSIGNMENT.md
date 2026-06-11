@@ -70,7 +70,7 @@ The Required items are the baseline. If you have time and interest, pick any of 
 - Clear all favorites (with confirmation), app version display
 
 ### 8. Favorites — Tab Badge
-- Count badge on the Favorites tab icon
+- Count badge on the Favorites tab icon ✅
 
 ---
 
