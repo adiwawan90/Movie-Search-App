@@ -35,11 +35,11 @@ to harden, not preserve.** Treat these as explicit improvement targets:
 - Reflect each movie's favorite status on its card ✅
 
 ### 2. Search — New Screen
-- Search bar with results using the existing `MovieCard` component
-- Recent searches — save last 5 keywords locally, show when the search bar is focused
-- Empty state when no results found
-- Clear / cancel search
-- Reflect each movie's favorite status on its card
+- Search bar with results using the existing `MovieCard` component ✅
+- Recent searches — save last 5 keywords locally, show when the search bar is focused ✅
+- Empty state when no results found ✅
+- Clear / cancel search ✅
+- Reflect each movie's favorite status on its card ✅
 
 ### 3. Movie Detail — New Screen
 Navigate by tapping a movie card:

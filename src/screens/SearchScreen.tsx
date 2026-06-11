@@ -17,7 +17,7 @@ type HomeScreenNavigationProp = NativeStackNavigationProp<
 
 const SearchScreen: React.FC = () => {
   const [inputText, setInputText] = useState<string>('');
-  const [isActiveQuery, setIsActiveQuery] = useState('');
+  const [isActiveQuery, setIsActiveQuery] = useState<string>('');
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const inputRef = useRef<TextInput>(null);
   const navigation = useNavigation<HomeScreenNavigationProp>();
@@ -87,8 +87,17 @@ const SearchScreen: React.FC = () => {
 
     return (
       <View style={styles.centerContainer}>
-        <Icon name="search-outline" size={64} color={theme.colors.textSecondary} />
-        <Text style={styles.emptyText}>No results found for "{isActiveQuery}"</Text>
+        <Icon name="search-outline" size={64} color={theme.colors.secondary} />
+        <Text style={styles.notFoundText}>No results found for "{isActiveQuery}"</Text>
+      </View>
+    );
+  };
+
+  const renderFooter = () => {
+    if (!isFetchingNextPage) return null;
+    return (
+      <View style={styles.centerContainer}>
+        <ActivityIndicator size="small" color={theme.colors.secondary} />
       </View>
     );
   };
@@ -96,7 +105,7 @@ const SearchScreen: React.FC = () => {
   return (
     <View style={styles.container}>
       <View style={styles.searchBarContainer}>
-        <Icon name={"search"} size={20} color={theme.colors.textSecondary} style={styles.searchIcon} />
+        <Icon name={"search"} size={20} color={theme.colors.secondary} style={styles.searchIcon} />
         <TextInput
           style={styles.searchInput}
           placeholder="Search movies..."
@@ -119,7 +128,7 @@ const SearchScreen: React.FC = () => {
 
       {isFocused && !isActiveQuery && renderRecentSearches()}
       {isLoading && (
-        <View style={styles.center}>
+        <View style={styles.centerContainer}>
           <ActivityIndicator size="large" color={theme.colors.secondary} />
         </View>
       )}
@@ -134,11 +143,7 @@ const SearchScreen: React.FC = () => {
         onEndReached={loadMore}
         onEndReachedThreshold={0.5}
         keyboardShouldPersistTaps="handled"
-        ListFooterComponent={
-          isFetchingNextPage ? (
-            <ActivityIndicator size="small" color={theme.colors.secondary} style={styles.footerLoader} />
-          ) : null
-        }
+        ListFooterComponent={renderFooter}
       />
     </View>
   );
@@ -192,6 +197,16 @@ const styles = StyleSheet.create({
   clearText: {
     ...theme.typography.heading,
     color: theme.colors.text.secondary,
+  },
+  listContent: {
+    paddingVertical: theme.spacing.sm,
+  },
+  notFoundText: {
+    ...theme.typography.heading,
+    color: theme.colors.text.primary,
+  },
+  clearIcon: {
+    padding: theme.spacing.xs,
   },
 });
 

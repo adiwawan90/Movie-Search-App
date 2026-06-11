@@ -1,5 +1,5 @@
 import apiClient from './client';
-import type { Movie, PaginatedResponse } from '../types/movie';
+import type { Movie, MovieDatails, PaginatedResponse } from '../types/movie';
 
 export const getPopularMovies = async (page: number = 1): Promise<PaginatedResponse<Movie>> => {
   const response = await apiClient.get<PaginatedResponse<Movie>>(
@@ -8,8 +8,8 @@ export const getPopularMovies = async (page: number = 1): Promise<PaginatedRespo
   return response.data;
 };
 
-export const getMovieDetails = async (movieId: number): Promise<Movie> => {
-  const response = await apiClient.get<Movie>(`/movie/${movieId}`);
+export const getMovieDetails = async (movieId: number): Promise<MovieDatails> => {
+  const response = await apiClient.get<MovieDatails>(`/movie/${movieId}`);
   return response.data;
 };
 
