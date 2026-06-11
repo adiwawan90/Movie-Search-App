@@ -46,7 +46,6 @@ const DetailScreen: React.FC<DetailScreenProps> = ({ route }) => {
     return null;
   }
 
-
   if (isLoading) {
     return (
       <View style={styles.center}>
@@ -101,8 +100,8 @@ const DetailScreen: React.FC<DetailScreenProps> = ({ route }) => {
           <TouchableOpacity onPress={handleFavoritePress}>
             <Ionicons
               name={isFavorite(data.id) ? 'heart' : 'heart-outline'}
-              size={24}
-              color={isFavorite(data.id) ? colors.error : colors.text.secondary}
+              size={32}
+              color={isFavorite(data.id) ? colors.error : colors.text.inverse}
             />
           </TouchableOpacity>
         </View>
@@ -183,7 +182,6 @@ const styles = StyleSheet.create({
     position: 'relative',
     alignItems: 'center',
     height: height * 0.5,
-    // padding: theme.spacing.md,
   },
   backdrop: {
     width: '100%',
@@ -212,7 +210,6 @@ const styles = StyleSheet.create({
   },
   title: {
     ...theme.typography.heading,
-    lineHeight: 0,
     color: theme.colors.text.inverse,
     width: width - theme.spacing.md * 6,
   },

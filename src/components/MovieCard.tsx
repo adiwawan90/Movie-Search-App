@@ -61,7 +61,7 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie, onPress }) => {
           <View style={styles.favWrapper}>
             <TouchableOpacity onPress={handleFavoritePress}>
               <Ionicons
-                name={'heart'}
+                name={isFavorite(movie.id) ? 'heart' : 'heart-outline'}
                 size={24}
                 color={isFavorite(movie.id) ? colors.error : colors.text.secondary}
               />

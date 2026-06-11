@@ -105,7 +105,7 @@ const SearchScreen: React.FC = () => {
   return (
     <View style={styles.container}>
       <View style={styles.searchBarContainer}>
-        <Icon name={"search"} size={20} color={theme.colors.secondary} style={styles.searchIcon} />
+        <Icon name={"search"} size={24} color={theme.colors.secondary} style={styles.searchIcon} />
         <TextInput
           style={styles.searchInput}
           placeholder="Search movies..."
@@ -121,7 +121,7 @@ const SearchScreen: React.FC = () => {
         />
         {inputText.length > 0 && (
           <TouchableOpacity onPress={handleClearSearch} style={styles.clearIcon}>
-            <Text style={styles.clearText}>Ⓧ</Text>
+            <Icon name={"close-circle-outline"} size={24} color={theme.colors.secondary} style={styles.searchIcon} />
           </TouchableOpacity>
         )}
       </View>
