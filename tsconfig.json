@@ -1,6 +1,8 @@
 {
   "extends": "@react-native/typescript-config",
   "compilerOptions": {
+    "lib": ["ES2020", "ES2020.Promise", "ES2020.BigInt", "DOM"],
+    "jsx": "react-jsx",
     "strict": true,
     "types": ["jest"]
   },

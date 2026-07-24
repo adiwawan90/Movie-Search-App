@@ -1,6 +1,6 @@
 # Movie Search App
 
-A React Native CLI starter project for the Movie Search App assignment.
+A React Native CLI starter project for the Movie Search Ap.
 
 ## Setup
 
@@ -41,5 +41,3 @@ yarn android
 # 2. when build android, facing some issues:
   # a. SDK location not found => create file android/local.properties
   # b. NDK (27.1.12297006) did not have a source.properties file. Install via Android Studio failed, download & extract manually (works fine)
-
-```
